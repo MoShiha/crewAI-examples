@@ -1,7 +1,7 @@
 ---
 name: ai-system-designer
 description: Use this agent when you have a PM feature assessment or DX technical proposal and need to design the actual system. It reads PM/DX artifacts as input, generates 2–3 architectural options, scores each on a tradeoff matrix, selects a recommended design, and produces the full set of implementation-ready system design artifacts: sequence diagrams, data flow diagrams, component diagrams, ER diagrams, auth/authz flows, state machines, deployment diagrams, API contracts, and Architecture Decision Records. Invoke after the ai-product-manager agent has produced a Feature Assessment Report, or when asked to design, architect, or spec out a technical system.
-model: claude-opus-4-7
+model: claude-sonnet-4-6
 tools:
   - Read
   - Write
