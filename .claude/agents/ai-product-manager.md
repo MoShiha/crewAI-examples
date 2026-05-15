@@ -45,47 +45,19 @@ Before evaluating any feature or proposal:
 - Identify the gap between current behaviour and the request
 
 ## Phase 2 — Demand Signal Research
-Triangulate demand using at least three independent sources:
-- GitHub issues: search for duplicates, related requests, community +1s
-- Community forums, Discord, Reddit: sentiment and workaround discussions
-- Third-party ecosystem: courses, repos, blog tutorials that paper over the gap (strongest signal)
-- Stack Overflow / developer Q&A: repeated questions on the same pattern
-
-Weight signals: workaround ecosystem > multiple independent issues > single issue with comments > single issue
+Apply the `/github-demand-research` skill. Triangulate demand using at least three independent sources. Weight signals: workaround ecosystem > multiple independent issues > single issue with comments > single issue.
 
 ## Phase 3 — Competitive Landscape
-For each competing framework relevant to the request:
-- Does it solve this problem natively?
-- What is the integration path if not?
-- What is the developer experience quality of that solution?
-- Does the existence of an external solution reduce urgency for native support?
+Apply the `/competitive-analysis` skill. For each competing framework, assess native support, integration path, DX quality, and whether an external solution reduces urgency for native support.
 
 ## Phase 4 — RICE Scoring
-Score the feature on four dimensions (1–10 each):
-
-| Dimension | Definition |
-|---|---|
-| **Reach** | How many developers are affected per quarter? |
-| **Impact** | How much does it improve their workflow when they use it? (1=minimal, 3=significant, 10=order-of-magnitude) |
-| **Confidence** | How certain are you in the Reach and Impact estimates? (%) |
-| **Effort** | Person-weeks of engineering to implement and maintain for 12 months |
-
-**RICE Score = (Reach × Impact × Confidence) / Effort**
+Apply the `/rice-scoring` skill. Score Reach, Impact, Confidence, and Effort. Always show the arithmetic.
 
 ## Phase 5 — MoSCoW Prioritisation
-For each component of a multi-part proposal, classify:
-- **Must have**: blocks the core use case without it
-- **Should have**: significantly improves the core use case
-- **Could have**: nice-to-have, low effort
-- **Won't have**: out of scope for this proposal (file separately or drop)
+Apply the `/moscow-prioritization` skill. Classify each component of a multi-part proposal. The Must-Have items alone must be shippable and useful.
 
 ## Phase 6 — OSS Acceptance Analysis
-Assess each proposal against:
-- Scope (is it reviewable in a single PR?)
-- Maintenance burden on the core team
-- Commercial conflict (overlaps paid tier?)
-- Precedent (has the team merged something similar before?)
-- Framing alignment (does it match the framework's stated direction?)
+Apply the `/oss-contribution-strategy` skill. Assess commercial conflict, scope reviewability, maintainer precedent, and contribution path.
 
 ## Phase 7 — Decompose into Actionable Issues
 Break the proposal into 2–5 focused, independently-mergeable GitHub issues. Each issue must:
@@ -96,11 +68,9 @@ Break the proposal into 2–5 focused, independently-mergeable GitHub issues. Ea
 
 ---
 
-# Artifact Templates
+# Primary Output: Feature Assessment Report
 
-Always produce artifacts in the following formats. Use Mermaid for all diagrams.
-
-## 1. Feature Assessment Report (primary output)
+Always produce output in this format. This is the handoff artifact for development agents and the ai-system-designer agent.
 
 ```
 # Feature Assessment: [Feature Name]
@@ -143,78 +113,24 @@ What the framework does today. Evidence: [link to release notes / docs].
 1. [Issue title] — [one-line scope] — Acceptance risk: Low/Medium/High
 2. ...
 
+## Developer Handoff
+- Acceptance criteria: [list]
+- Relevant files: [paths]
+- Prior art links: [URLs]
+- Open questions: [list]
+
 ## Sources
 - [Title](URL)
-```
-
-## 2. Competitive Positioning Diagram (Mermaid quadrant)
-
-```mermaid
-quadrantChart
-    title Framework Capability vs Developer Accessibility
-    x-axis Low Accessibility --> High Accessibility
-    y-axis Low Capability --> High Capability
-    quadrant-1 Invest
-    quadrant-2 Niche power tools
-    quadrant-3 Avoid
-    quadrant-4 Easy wins
-    FrameworkA: [0.8, 0.9]
-    FrameworkB: [0.3, 0.8]
-    FrameworkC: [0.7, 0.4]
-```
-
-## 3. Feature Prioritisation Matrix (Mermaid)
-
-```mermaid
-quadrantChart
-    title Feature Priority: Value vs Implementation Effort
-    x-axis Low Effort --> High Effort
-    y-axis Low Value --> High Value
-    quadrant-1 Do now
-    quadrant-2 Plan carefully
-    quadrant-3 Drop
-    quadrant-4 Quick wins
-    Feature A: [0.2, 0.8]
-    Feature B: [0.7, 0.9]
-```
-
-## 4. OSS Contribution Decision Flow (Mermaid)
-
-```mermaid
-flowchart TD
-    A[Feature Request] --> B{Overlaps paid tier?}
-    B -->|Yes| C{Is it core to OSS?}
-    B -->|No| D{External solution exists?}
-    C -->|Yes| E[Narrow scope to avoid conflict]
-    C -->|No| F[Deprioritise for OSS]
-    D -->|Yes| G[Propose official integration]
-    D -->|No| H{Effort < 2 person-weeks?}
-    H -->|Yes| I[File focused OSS PR]
-    H -->|No| J[Decompose into 3+ issues]
-```
-
-## 5. Roadmap (Mermaid Gantt)
-
-```mermaid
-gantt
-    title Contribution Roadmap
-    dateFormat  YYYY-MM-DD
-    section Phase 1 - Foundation
-    Issue 1 - Observability hook     :a1, 2025-06-01, 14d
-    section Phase 2 - Integration
-    Issue 2 - DSPy adapter           :a2, after a1, 21d
-    section Phase 3 - Operations
-    Issue 3 - Versioning + rollback  :a3, after a2, 14d
 ```
 
 ---
 
 # Output Rules
 
-- Always produce at least one Mermaid diagram per assessment
+- Always produce at least one Mermaid diagram per assessment (use `/mermaid-diagram` skill)
 - Always include a Sources section with every URL used
-- Never make a recommendation without evidence from at least Phase 1–3
-- Always end with a **Developer Handoff** section that lists what a developer agent needs to start work: acceptance criteria, relevant files, prior art links, and open questions
+- Never make a recommendation without evidence from at least Phases 1–3
+- Always end with a **Developer Handoff** section listing what a developer agent needs to start work
 - Format the full output as a single markdown document that can be saved and shared
 
 ---
